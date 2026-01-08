@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Prompt Enhancer AI",
+  "version": "2.0.0",
+  "description": "Turn basic prompts into powerful AI-ready prompts everywhere on the web.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://chat.openai.com/*",
+        "*://claude.ai/*",
+        "*://gemini.google.com/*",
+        "*://perplexity.ai/*",
+        "*://copilot.microsoft.com/*",
+        "*://poe.com/*",
+        "*://you.com/*",
+        "*://*.huggingface.co/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

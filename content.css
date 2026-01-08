@@ -1,0 +1,155 @@
+/* Floating Enhance Button */
+.pe-float-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  z-index: 999999;
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.25);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.pe-float-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0px 6px 16px rgba(0,0,0,0.3);
+}
+
+/* Modal Background */
+.pe-modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 9999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+
+.pe-modal-bg.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Modal Panel */
+.pe-modal {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(16px);
+  border-radius: 12px;
+  padding: 20px;
+  width: 480px;
+  max-height: 82vh;
+  overflow-y: auto;
+  animation: pop .25s ease;
+  box-shadow: 0 6px 22px rgba(0,0,0,0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@keyframes pop {
+  from { transform: scale(0.92); opacity: 0;}
+  to   { transform: scale(1); opacity: 1;}
+}
+
+/* Headings */
+.pe-modal h2 {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0;
+  color: #1e293b;
+}
+
+/* Blocks */
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* Text areas for original/enhanced */
+.pe-modal pre {
+  background: rgba(240,242,255,0.8);
+  padding: 10px;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  overflow-x: auto;
+  font-size: 13px;
+  font-family: "Inter", ui-monospace, monospace;
+  color: #1e293b;
+}
+
+/* Buttons */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.actions button {
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.actions [data-a="use"] {
+  background: #4f46e5;
+  color: white;
+}
+
+.actions [data-a="regen"] {
+  background: #2563eb;
+  color: white;
+}
+
+.actions [data-a="close"] {
+  background: #ef4444;
+  color: white;
+}
+
+.actions button:hover {
+  opacity: 0.9;
+}
+
+/* Toast Notification */
+.pe-toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: #334155;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  z-index: 99999999;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.pe-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}

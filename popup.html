@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Prompt Enhancer AI</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="wrapper fade-in">
+
+    <!-- Header -->
+    <div class="header">
+      <h1 class="title">Prompt Enhancer</h1>
+      <p class="subtitle">Turn beginner prompts into pro-level instructions ✨</p>
+    </div>
+
+    <!-- Enable Switch -->
+    <div class="card setting">
+      <span class="label">Extension Enabled</span>
+      <label class="switch">
+        <input type="checkbox" id="toggleEnable" checked />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <!-- Stats -->
+    <div class="card stats">
+      <div class="stat-number" id="statCount">0</div>
+      <div class="stat-label">Prompts Enhanced</div>
+    </div>
+
+    <!-- Footer -->
+    <p class="footer">Powered by Gemini · Demo Hackathon Build 🚀</p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
